@@ -58,9 +58,10 @@ def main() -> int:
     # Test glslangValidator availability
     try:
         subprocess.run(["glslangValidator", "--version"], stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=True)
-    except Exception as exc:
-        print(f"Warning: glslangValidator not functional ({exc}). Skipping SPIR-V compilation.", file=sys.stderr)
-        return 0
+    except (OSError, subprocess.CalledProcessError) as exc:
+        print(f"Error: a working glslangValidator is required for SPIR-V validation ({exc}).",
+              file=sys.stderr)
+        return 1
 
     failures = 0
     for stage_path in stage_files:

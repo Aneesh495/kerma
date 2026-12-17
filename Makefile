@@ -17,6 +17,7 @@ build-cpp:
 	@cd build && cmake .. && cmake --build . -j4
 
 test: build-cpp
+	@$(PYTHON) -m unittest discover -s tests
 	@echo "Executing C++ test suite..."
 	@./build/kerma_tests
 	@echo "Executing Python test suite..."
