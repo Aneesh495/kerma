@@ -1,3 +1,7 @@
+#ifdef NDEBUG
+#error "Kerma test assertions must be enabled in every build type"
+#endif
+
 #include <iostream>
 
 void run_phantom_tests();
