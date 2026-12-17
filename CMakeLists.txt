@@ -45,4 +45,10 @@ add_executable(kerma_tests
     cpp/tests/test_materials.cpp
 )
 target_link_libraries(kerma_tests PRIVATE kerma_core)
+# Release still optimizes test code, but must not remove its checks.
+if(MSVC)
+    target_compile_options(kerma_tests PRIVATE /UNDEBUG)
+else()
+    target_compile_options(kerma_tests PRIVATE -UNDEBUG)
+endif()
 add_test(NAME AllTests COMMAND kerma_tests)
