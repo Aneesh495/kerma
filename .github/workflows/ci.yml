@@ -42,6 +42,9 @@ jobs:
         run: |
           python3 tools/check_typography.py
 
+      - name: Test shader validation failure handling
+        run: python3 -m unittest discover -s tests
+
       - name: Validate and Compile GLSL Shaders to SPIR-V
         run: |
           python3 tools/validate_shaders.py
